@@ -1,97 +1,153 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Naveen Reddy | Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naveen Reddy | Portfolio</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            cursor: none; /* hide default cursor */
-            font-family: Arial, sans-serif;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none;
+    font-family: 'Segoe UI', sans-serif;
+}
 
-        body {
-            background: #0f172a;
-            color: #fff;
-        }
+body {
+    background: #0f172a;
+    color: white;
+    overflow-x: hidden;
+}
 
-        /* 🔵 Custom Cursor */
-        .cursor-dot, .cursor-outline {
-            position: fixed;
-            top: 0;
-            left: 0;
-            pointer-events: none;
-            border-radius: 50%;
-            z-index: 9999;
-        }
+/* 🌧️ Rain Effect */
+.rain {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 0;
+}
 
-        .cursor-dot {
-            width: 8px;
-            height: 8px;
-            background: #38bdf8;
-        }
+.drop {
+    position: absolute;
+    width: 2px;
+    height: 15px;
+    background: rgba(255,255,255,0.3);
+    animation: fall linear infinite;
+}
 
-        .cursor-outline {
-            width: 35px;
-            height: 35px;
-            border: 2px solid #38bdf8;
-            transition: all 0.15s ease-out;
-        }
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
 
-        a:hover ~ .cursor-outline {
-            transform: scale(1.5);
-        }
+/* Cursor */
+.cursor-dot, .cursor-outline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    border-radius: 50%;
+    z-index: 9999;
+}
 
-        header {
-            text-align: center;
-            padding: 40px 20px;
-            background: #1e293b;
-        }
+.cursor-dot {
+    width: 8px;
+    height: 8px;
+    background: #38bdf8;
+}
 
-        header img {
-            width: 120px;
-            border-radius: 50%;
-            margin-bottom: 15px;
-        }
+.cursor-outline {
+    width: 35px;
+    height: 35px;
+    border: 2px solid #38bdf8;
+}
 
-        section {
-            padding: 40px 20px;
-            max-width: 900px;
-            margin: auto;
-        }
+/* Header */
+header {
+    text-align: center;
+    padding: 60px 20px;
+    background: #1e293b;
+    position: relative;
+    z-index: 1;
+}
 
-        h2 {
-            margin-bottom: 15px;
-            color: #38bdf8;
-        }
+header img {
+    width: 130px;
+    border-radius: 50%;
+    margin-bottom: 15px;
+}
 
-        .card {
-            background: #1e293b;
-            padding: 15px;
-            margin-bottom: 15px;
-            border-radius: 10px;
-        }
+/* Sections */
+section {
+    padding: 50px 20px;
+    max-width: 900px;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
 
-        footer {
-            text-align: center;
-            padding: 20px;
-            background: #1e293b;
-        }
-    </style>
+h2 {
+    margin-bottom: 20px;
+    color: #38bdf8;
+}
+
+.card {
+    background: #1e293b;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* Skills */
+.skills span {
+    display: inline-block;
+    background: #38bdf8;
+    color: black;
+    padding: 8px 12px;
+    margin: 5px;
+    border-radius: 20px;
+}
+
+/* Contact */
+.contact a {
+    display: block;
+    color: #38bdf8;
+    text-decoration: none;
+    margin: 8px 0;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #1e293b;
+    position: relative;
+    z-index: 1;
+}
+</style>
 </head>
 
 <body>
 
-<!-- Cursor Elements -->
+<!-- Rain -->
+<div class="rain" id="rain"></div>
+
+<!-- Cursor -->
 <div class="cursor-dot"></div>
 <div class="cursor-outline"></div>
 
 <header>
-    <img src="https://via.placeholder.com/120" alt="Profile Photo">
+    <img src="your-photo.jpg" alt="Profile Photo">
     <h1>Naveen Reddy</h1>
     <p>Web Developer | Designer | Student</p>
 </header>
@@ -100,9 +156,27 @@
     <h2>About Me</h2>
     <div class="card">
         <p>
-            I am Naveen Reddy, a passionate web developer and designer currently pursuing my BTech (1st year).
-            I enjoy building modern, responsive websites and continuously improving my technical skills.
+            I am Naveen Reddy, a passionate web developer and designer.
+            I love building modern websites and improving my skills.
         </p>
+    </div>
+</section>
+
+<section>
+    <h2>Skills & Certifications</h2>
+    <div class="card skills">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+        <span>Python</span>
+        <span>C</span>
+        <span>Data Structures</span>
+    </div>
+
+    <div class="card">
+        <h3>Academic Achievements</h3>
+        <p>10th Grade: 9.3 CGPA</p>
+        <p>Intermediate: 982 Marks</p>
     </div>
 </section>
 
@@ -114,36 +188,60 @@
     </div>
 </section>
 
+<section>
+    <h2>Contact</h2>
+    <div class="card contact">
+        <a href="tel:7093029518">📱 Phone: 7093029518</a>
+        <a href="mailto:naveenreddy6641@gmail.com">📧 Email: naveenreddy6641@gmail.com</a>
+        <a href="#">📸 Instagram: your_instagram</a>
+        <a href="#">💼 LinkedIn: your_linkedin_url</a>
+    </div>
+</section>
+
 <footer>
     <p>© 2026 Naveen Reddy</p>
 </footer>
 
 <script>
-    const dot = document.querySelector('.cursor-dot');
-    const outline = document.querySelector('.cursor-outline');
+// Cursor
+const dot = document.querySelector('.cursor-dot');
+const outline = document.querySelector('.cursor-outline');
 
-    let mouseX = 0, mouseY = 0;
-    let outlineX = 0, outlineY = 0;
+let mouseX = 0, mouseY = 0;
+let outlineX = 0, outlineY = 0;
 
-    document.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
+document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
 
-        dot.style.top = mouseY + 'px';
-        dot.style.left = mouseX + 'px';
-    });
+    dot.style.top = mouseY + 'px';
+    dot.style.left = mouseX + 'px';
+});
 
-    function animate() {
-        outlineX += (mouseX - outlineX) * 0.15;
-        outlineY += (mouseY - outlineY) * 0.15;
+function animate() {
+    outlineX += (mouseX - outlineX) * 0.15;
+    outlineY += (mouseY - outlineY) * 0.15;
 
-        outline.style.top = outlineY + 'px';
-        outline.style.left = outlineX + 'px';
+    outline.style.top = outlineY + 'px';
+    outline.style.left = outlineX + 'px';
 
-        requestAnimationFrame(animate);
-    }
+    requestAnimationFrame(animate);
+}
+animate();
 
-    animate();
+// 🌧️ Generate Rain
+const rainContainer = document.getElementById('rain');
+
+for (let i = 0; i < 120; i++) {
+    let drop = document.createElement('div');
+    drop.classList.add('drop');
+
+    drop.style.left = Math.random() * 100 + 'vw';
+    drop.style.animationDuration = (0.5 + Math.random()) + 's';
+    drop.style.opacity = Math.random();
+
+    rainContainer.appendChild(drop);
+}
 </script>
 
 </body>
