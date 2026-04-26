@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naveen Reddy | Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none; /* hide default cursor */
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            color: #fff;
+        }
+
+        /* 🔵 Custom Cursor */
+        .cursor-dot, .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            border-radius: 50%;
+            z-index: 9999;
+        }
+
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background: #38bdf8;
+        }
+
+        .cursor-outline {
+            width: 35px;
+            height: 35px;
+            border: 2px solid #38bdf8;
+            transition: all 0.15s ease-out;
+        }
+
+        a:hover ~ .cursor-outline {
+            transform: scale(1.5);
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: #1e293b;
+        }
+
+        header img {
+            width: 120px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+        }
+
+        section {
+            padding: 40px 20px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            color: #38bdf8;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #1e293b;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Cursor Elements -->
+<div class="cursor-dot"></div>
+<div class="cursor-outline"></div>
+
+<header>
+    <img src="https://via.placeholder.com/120" alt="Profile Photo">
+    <h1>Naveen Reddy</h1>
+    <p>Web Developer | Designer | Student</p>
+</header>
+
+<section>
+    <h2>About Me</h2>
+    <div class="card">
+        <p>
+            I am Naveen Reddy, a passionate web developer and designer currently pursuing my BTech (1st year).
+            I enjoy building modern, responsive websites and continuously improving my technical skills.
+        </p>
+    </div>
+</section>
+
+<section>
+    <h2>Projects</h2>
+    <div class="card">
+        <h3>Smart Portfolio Builder</h3>
+        <p>Web app to build portfolios easily.</p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Naveen Reddy</p>
+</footer>
+
+<script>
+    const dot = document.querySelector('.cursor-dot');
+    const outline = document.querySelector('.cursor-outline');
+
+    let mouseX = 0, mouseY = 0;
+    let outlineX = 0, outlineY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+
+        dot.style.top = mouseY + 'px';
+        dot.style.left = mouseX + 'px';
+    });
+
+    function animate() {
+        outlineX += (mouseX - outlineX) * 0.15;
+        outlineY += (mouseY - outlineY) * 0.15;
+
+        outline.style.top = outlineY + 'px';
+        outline.style.left = outlineX + 'px';
+
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+</script>
+
+</body>
+</html>
